@@ -12,6 +12,7 @@
 
 <p align="center">
   <a href="#minds">Minds</a> &nbsp;·&nbsp;
+  <a href="#voices">Voices</a> &nbsp;·&nbsp;
   <a href="#how-a-universe-gets-made">How it works</a> &nbsp;·&nbsp;
   <a href="#first-light">First light</a> &nbsp;·&nbsp;
   <a href="#bodies-from-dna">Bodies</a> &nbsp;·&nbsp;
@@ -29,7 +30,7 @@ The creator does not touch a single cell. It writes the **laws of physics**: how
 
 That creator's seat is built for **GPT ADA**. This repository holds the universe, the instruments, a first reference run without any model, and the interface a model plugs into.
 
-<p align="center"><img src="plates/stats.svg" alt="29 of 32 worlds evolved fear. Life index 92, from 55. 1,463 generations. 34 tests." width="100%"></p>
+<p align="center"><img src="plates/stats.svg" alt="29 of 32 worlds evolved fear. Life index 92, from 55. 1,463 generations. 38 tests." width="100%"></p>
 
 <table>
 <tr>
@@ -78,6 +79,21 @@ This is one of those brains. Follow the thick mint line from *leviathan · side*
 Both populations also drifted apart from their neighbours (about −0.2 in each group). Nothing rewards that directly. Crowded cells share the same food.
 
 [Study](minds/study.mjs) · [Brain and world](public/mind.mjs) · [All 64 runs](evidence/minds.json) · [Film ↗](plates/arena.mp4) · [The response as a 3D surface ↗](plates/fear.stl)
+
+<br>
+
+<a name="voices"></a>
+<p align="center"><img src="plates/ch-voices.jpg" alt="Voices" width="100%"></p>
+
+Fear was a short step: the brain could already see the leviathan. Speech is a long one. We gave every cell a new output, a **signal** it can raise or lower each tick, and a new input, the signal of its nearest neighbour. The signal means nothing. It costs a little energy. If it ever came to mean *danger*, or *food here*, evolution would have had to invent that.
+
+<p align="center"><img src="plates/voices.png" alt="Four measures of signalling across 32 worlds, all centred on zero; arena catches 48, 49 and 47 with hearing intact, deaf and noisy" width="100%"></p>
+
+It didn't. Across the same 32 worlds, cells were no louder near a leviathan than alone. Neighbours did not react to a call. And when we deafened whole populations in the arena, or fed them noise, they were caught just as often: 48, 49 and 47 of 64.
+
+**Why we publish a null.** An alarm call costs the caller and helps the neighbour. Selection here acts on each cell alone, so there is nothing to pay for honesty. This is the result the theory predicts, and the instrument was able to see the opposite: hand-wired callers and listeners score 0.5 on the same probes. A world that rewards groups, or food too large for one cell, is the next thing to try.
+
+[Study](minds/voices.mjs) · [Signalling brain](public/signal.mjs) · [All 64 runs](evidence/voices.json) · [Tests](test/voices.test.mjs)
 
 <br>
 
@@ -3147,9 +3163,10 @@ The second seat built for GPT ADA is the forecaster's. Shown the first 120 ticks
 | GPT ADA as creator | **Open.** Interface, validator and scoring are ready. No run is archived. | [model.mjs](ada/model.mjs) |
 | GPT ADA as forecaster | **Open.** Baselines scored. No model forecast is archived. | [baselines.json](evidence/baselines.json) |
 | Neural brains evolve to turn away from predators, with no rule for it | **Measured**, 32 paired worlds, settings not tuned | [minds.json](evidence/minds.json) |
-| Behaviour the inputs do not already point at: signalling, cooperation, deception | **Open.** | |
+| A free signal comes to mean something between cells | **Tested, not found**, 32 paired worlds | [voices.json](evidence/voices.json) |
+| Cooperation or communication under group-level reward | **Open.** | |
 
-Everything marked measured can be rebuilt from this repository, and 34 tests replay the archived numbers on every push.
+Everything marked measured can be rebuilt from this repository, and 38 tests replay the archived numbers on every push.
 
 <br>
 
@@ -3173,9 +3190,10 @@ Everything marked measured can be rebuilt from this repository, and 34 tests rep
 Node.js 22 or newer runs every experiment with no dependencies. Renderers need Python with NumPy, Matplotlib, Pillow and OpenCV, a C compiler and FFmpeg.
 
 ~~~bash
-node --test                      # 34 tests
+node --test                      # 38 tests
 
 node minds/study.mjs             # fear study, 64 runs, about 4 minutes
+node minds/voices.mjs            # signalling study, 64 runs, about 8 minutes
 
 node ada/create.mjs              # creation loop, reference creator, about 9 minutes
 node atlas/origin.mjs            # origin of hunting

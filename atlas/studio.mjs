@@ -15,7 +15,7 @@ function text(s, x, y, size, color = ivory, font = "mono", align = "left") {
   g.fillStyle = color;
   g.font =
     font === "mono"
-      ? size + 'px "DejaVu Sans Mono", monospace'
+      ? '500 ' + size + 'px Inter'
       : "bold " + size + 'px "Inter", sans-serif';
   g.fillText(String(s), x, y);
 }

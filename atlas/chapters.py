@@ -4,6 +4,7 @@ and plates/stats.svg (pure SVG, animated with SMIL)."""
 FONT = 'font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif"'
 chapters = [
     ('minds', 'Minds', 'Nobody told them to run.'),
+    ('voices', 'Voices', 'We gave them a voice. Nobody used it.'),
     ('creator', 'The creator’s seat', 'A model writes the laws. The universe does the rest.'),
     ('first-light', 'First light', 'The score a model has to beat.'),
     ('bodies', 'Bodies from DNA', 'Five numbers in, one organism out.'),
@@ -32,7 +33,7 @@ for n, (slug, title, sub) in enumerate(chapters, 1):
 
 # ---- counters ----
 stats = [('29', ' of 32', 'worlds where fear evolved', 'with no rule for it'), ('92', ' from 55', 'life index after the first', 'search over 23 laws'),
-         ('1463', '', 'generations in the eternal', 'pool’s first 16 hours'), ('34', '', 'tests replay the archive', 'on every push')]
+         ('1463', '', 'generations in the eternal', 'pool’s first 16 hours'), ('38', '', 'tests replay the archive', 'on every push')]
 W, H, DH, DW = 1600, 300, 110, 62
 o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" {FONT}>', f'<rect width="{W}" height="{H}" rx="26" fill="#08090a"/>',
      f'<defs><clipPath id="win"><rect x="0" y="0" width="{W}" height="{DH}"/></clipPath></defs>']
