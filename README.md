@@ -3,18 +3,26 @@
 <p align="center">
   <a href="plates/atlas.mp4"><b>Watch the 18-second film</b></a> &nbsp; / &nbsp;
   <a href="plates/survivors.stl"><b>Rotate the 3D model</b></a> &nbsp; / &nbsp;
-  <a href="docs/ADA.md"><b>GPT-Ada challenge</b></a> &nbsp; / &nbsp;
+  <a href="docs/ADA.md"><b>GPT ADA protocol</b></a> &nbsp; / &nbsp;
   <a href="docs/METHODS.md">Methods</a> &nbsp; / &nbsp;
   <a href="docs/THESIS.md">Research thesis</a>
 </p>
 
-# Remove one speck of food. Who inherits the world?
+# GENESIS × GPT ADA
+
+**Can GPT ADA predict who inherits a world after a single speck of food disappears?**
+
+GENESIS gives the new GPT ADA model 120 ticks to study two nearly identical ecosystems. Its task is to predict whether a different family will lead at tick 5,000. The remaining 4,880 ticks stay hidden until the forecast is in.
+
+[How GPT ADA makes a forecast](docs/ADA.md) · [Explore the paired worlds](evidence/pairs.json)
+
+### The first turn
 
 Two pools begin with the same 64 founders. One holds 320 food particles. In the other, we remove a single particle before the first cell moves.
 
 For 74 ticks, every cell follows the same path. On tick 75, cell 10 turns differently.
 
-**Five thousand ticks later, the two pools have no surviving family in common.**
+**At tick 5,000, the two pools have no surviving family in common.**
 
 [![Two projections of the same starting population. Each thread traces a cell through space and time.](plates/orbit.gif)](plates/atlas.mp4)
 
@@ -76,22 +84,24 @@ node atlas/inspect.mjs 734 6
 
 Use **← →** for ten ticks, **↑ ↓** for 500, **Home / End** for the endpoints and **Q** to leave. The inspector ranks the ten largest families across both pools. Redirecting output prints the final state.
 
-## 04 &nbsp; / &nbsp; The GPT-Ada challenge
+## 04 &nbsp; / &nbsp; How GPT ADA runs the forecasting experiment
 
-**Can GPT-Ada see the change coming after just 120 ticks?**
+At tick 120, cell 10 has already taken a different path. How much should that turn change the odds?
 
-We built a forecasting task around the experiment. The model receives 256 labeled examples and the opening 2.4% of 128 additional histories. It must estimate the probability of a different winner for each new pair. The engine then replays those worlds to score the predictions.
+Under the [experiment protocol](docs/ADA.md), GPT ADA studies 256 labeled examples, then examines early measurements from 128 new pairs. For each pair, GPT ADA assigns a probability that the leading family will change. It also proposes a testable explanation for the pattern it sees.
+
+GENESIS replays each pair to tick 5,000 and scores the forecasts against the actual outcomes.
 
 | Stage | What the program does | Source |
 |---|---|---|
 | Observe | Match cells by ancestry and measure early divergence | [Feature extractor](atlas/forecast.mjs) |
-| Predict | Give GPT-Ada a fixed evidence packet and request a testable explanation plus 128 probabilities | [Model protocol](docs/ADA.md) |
+| Predict | GPT ADA returns 128 probabilities and a testable explanation | [Model protocol](docs/ADA.md) |
 | Compare | Fit a five-feature logistic model using only calibration cases | [Learner](atlas/learner.mjs) |
 | Audit | Validate every prediction and score it against the replayed endpoint | [Scoring code](atlas/forecast.mjs) |
 
 The simplest forecast was the hardest to beat. On 125 resolved cases, always assigning 50% scored **0.25000**. Logistic regression scored **0.25662**. Predicting the calibration frequency scored **0.25679**. Lower Brier scores are better.
 
-The [published scores](evidence/baselines.json) come from local runs. The GPT-Ada track is ready for an authorized submission. No measured GPT-Ada score is available in this edition.
+The [published scores](evidence/baselines.json) cover the three local baselines. The archive contains no GPT ADA forecast or score yet.
 
 ~~~bash
 # Generate the full input packet without sending data anywhere.
@@ -101,7 +111,7 @@ node atlas/forecast.mjs brief > packet.local.json
 node atlas/forecast.mjs baseline
 ~~~
 
-[Run GPT-Ada with your access](docs/ADA.md) &nbsp; · &nbsp; [Submit a forecast offline](docs/ADA.md#offline-interface)
+[Run GPT ADA with your access](docs/ADA.md) &nbsp; · &nbsp; [Submit a forecast offline](docs/ADA.md#offline-interface)
 
 ## 05 &nbsp; / &nbsp; Rebuild the atlas
 
