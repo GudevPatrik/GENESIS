@@ -3239,4 +3239,3 @@ console.log(examine(laws, [11, 12, 13, 14]))   // mean vital signs and life inde
 
 <p align="center"><b>GENESIS × GPT-Ada</b> &nbsp;·&nbsp; <a href="docs/THESIS.md">Research direction</a> &nbsp;·&nbsp; <a href="https://x.com/theattractorai">@theattractorai</a></p>
 
-<p align="center"><sub>The cover and chapter banners are generated artwork. Every chart, film, body, brain and 3D model is computed from archived runs.</sub></p>
