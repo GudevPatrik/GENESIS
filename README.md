@@ -1,4 +1,4 @@
-<p align="center"><img src="plates/cover.png" alt="GENESIS. An empty universe. A model. Life." width="100%"></p>
+<p align="center"><img src="plates/hero.webp" alt="GENESIS. An empty universe. A model. Life." width="100%"></p>
 
 <h1 align="center">GENESIS × GPT ADA</h1>
 
@@ -29,22 +29,25 @@ The creator does not touch a single cell. It writes the **laws of physics**: how
 
 That creator's seat is built for **GPT ADA**. This repository holds the universe, the instruments, a first reference run without any model, and the interface a model plugs into.
 
+<p align="center"><img src="plates/stats.svg" alt="29 of 32 worlds evolved fear. Life index 92, from 55. 1,463 generations. 34 tests." width="100%"></p>
+
 <table>
 <tr>
-<td align="center" width="25%"><h2>29 of 32</h2>worlds where fear of predators evolved with no rule for it</td>
-<td align="center" width="25%"><h2>23</h2>laws of physics a creator can write</td>
-<td align="center" width="25%"><h2>55 → 92</h2>life index, hand-written laws against the first search</td>
-<td align="center" width="25%"><h2>34</h2>tests replay the archived numbers on every push</td>
+<td width="33%"><a href="#the-first-hunter"><img src="plates/lineage.webp" alt="A grazer lineage turning into the first hunter"></a></td>
+<td width="33%"><a href="#minds"><img src="plates/arena.gif" alt="Random brains and evolved brains in the same arena"></a></td>
+<td width="33%"><a href="#the-tree-of-life"><img src="plates/tree.gif" alt="The tree of life turning"></a></td>
+</tr>
+<tr>
+<td align="center"><b>A body rewritten by one mutation</b></td>
+<td align="center"><b>Brains that learned to flee</b></td>
+<td align="center"><b>485 lives as one sculpture</b></td>
 </tr>
 </table>
 
 <br>
 
-<p align="center"><img src="plates/drift.svg" alt="" width="100%"></p>
-
-## Minds
-
-> Nobody told them to run.
+<a name="minds"></a>
+<p align="center"><img src="plates/ch-minds.jpg" alt="Minds" width="100%"></p>
 
 <p align="center"><a href="plates/arena.mp4"><img src="plates/arena.gif" alt="The same arena twice: random brains are caught 63 times, evolved brains 27 times" width="100%"></a></p>
 
@@ -78,7 +81,8 @@ Both populations also drifted apart from their neighbours (about −0.2 in each 
 
 <br>
 
-## How a universe gets made
+<a name="how-a-universe-gets-made"></a>
+<p align="center"><img src="plates/ch-creator.jpg" alt="How a universe gets made" width="100%"></p>
 
 <p align="center"><img src="plates/system.svg" alt="Five stacked layers: creator, laws, universes, vital signs, evidence, with results flowing back to the creator" width="100%"></p>
 
@@ -164,7 +168,8 @@ The run stores the model identifier the endpoint returned, every response ID and
 
 <br>
 
-## First light
+<a name="first-light"></a>
+<p align="center"><img src="plates/ch-first-light.jpg" alt="First light" width="100%"></p>
 
 Before any model sits down, the seat needs a score to beat. We ran the whole loop with a **reference creator**: a plain evolution strategy that mutates the best laws found so far. It has no language model and no ideas.
 
@@ -196,7 +201,8 @@ That is the opening for a creator that reasons. Can GPT ADA reach the same score
 
 <br>
 
-## Bodies from DNA
+<a name="bodies-from-dna"></a>
+<p align="center"><img src="plates/ch-bodies.jpg" alt="Bodies from DNA" width="100%"></p>
 
 <p align="center"><img src="plates/specimens.png" alt="Six organisms rendered in 3D from their genomes: a grazer, the first hunter, a schooler, a deep descendant, an apex hunter and a drifter" width="100%"></p>
 
@@ -3015,7 +3021,8 @@ Printable models of four more: [grazer 153](plates/cell-153.stl) · [hunter 176]
 
 <br>
 
-## The tree of life
+<a name="the-tree-of-life"></a>
+<p align="center"><img src="plates/ch-tree.jpg" alt="The tree of life" width="100%"></p>
 
 <p align="center"><a href="plates/tree-735.stl"><img src="plates/tree.png" alt="485 cells of world 735 as a 3D tree" width="100%"></a></p>
 
@@ -3046,9 +3053,23 @@ The replay matches the [archived birth journal](evidence/births.ndjson) birth fo
 
 <br>
 
-## The first hunter
+<a name="the-first-hunter"></a>
+<p align="center"><img src="plates/ch-hunter.jpg" alt="The first hunter" width="100%"></p>
 
 <p align="center"><img src="plates/mutation.png" alt="Parent 153, a grazer, and offspring 176, a hunter, rendered from their genomes" width="100%"></p>
+
+<table>
+<tr>
+<td width="38%"><img src="plates/lineage.webp" alt="Founder 56 to cell 176, turning as its genome changes"></td>
+<td>
+
+**Four generations in ten seconds.** Founder 56, its child 106, grandchild 153 and the hunter 176, as one turning body. The four genomes are recorded. The frames between them are interpolated.
+
+Watch the last step: the spines push out and the nucleus turns from mint to red as diet crosses 0.72.
+
+</td>
+</tr>
+</table>
 
 Every founder in world 735 starts as a grazer. So did founder 56, its child and its grandchild, cell 153. At tick 2,379 cell 153 divided. One mutation pushed its offspring's diet from 0.64 to 0.80, across the line where living cells become food.
 
@@ -3062,9 +3083,8 @@ Across 16 worlds run twice each, exact copying of DNA never produced a hunter. W
 
 <br>
 
-## Strength in numbers
-
-> Does danger make cells stick together?
+<a name="strength-in-numbers"></a>
+<p align="center"><img src="plates/ch-schools.jpg" alt="Strength in numbers" width="100%"></p>
 
 <p align="center"><a href="plates/school.mp4"><img src="plates/school.gif" alt="World 1042 replayed side by side: five leviathans on the left, none on the right" width="100%"></a></p>
 
@@ -3087,7 +3107,8 @@ The same 600 ticks, stacked upward as a sculpture. Cells that travel together le
 
 <br>
 
-## The eternal pool
+<a name="the-eternal-pool"></a>
+<p align="center"><img src="plates/ch-eternal.jpg" alt="The eternal pool" width="100%"></p>
 
 One universe never restarts. Its clock began at midnight UTC on 21 December 2026 and runs at 15 ticks for every second of real time. Four times a day a scheduled job wakes it, advances it to the present and redraws this card.
 
@@ -3099,7 +3120,8 @@ After 16 hours every living cell descended from one founder, number 51, through 
 
 <br>
 
-## One missing speck of food
+<a name="one-missing-speck-of-food"></a>
+<p align="center"><img src="plates/ch-speck.jpg" alt="One missing speck of food" width="100%"></p>
 
 <p align="center"><a href="plates/atlas.mp4"><img src="plates/orbit.gif" alt="Two histories of the same founders diverging after one food particle is removed" width="100%"></a></p>
 
@@ -3113,7 +3135,8 @@ The second seat built for GPT ADA is the forecaster's. Shown the first 120 ticks
 
 <br>
 
-## What is measured and what is open
+<a name="what-is-measured-and-what-is-open"></a>
+<p align="center"><img src="plates/ch-ledger.jpg" alt="What is measured and what is open" width="100%"></p>
 
 | Claim | Status | Evidence |
 |---|---|---|
@@ -3195,4 +3218,4 @@ console.log(examine(laws, [11, 12, 13, 14]))   // mean vital signs and life inde
 
 <p align="center"><b>Attractor AI</b> &nbsp;·&nbsp; <a href="docs/THESIS.md">Research direction</a> &nbsp;·&nbsp; <a href="https://x.com/theattractorai">@theattractorai</a></p>
 
-<p align="center"><sub>The cover is generated artwork. Every chart, film, body, brain and 3D model below it is computed from archived runs.</sub></p>
+<p align="center"><sub>The cover and the chapter banners are generated artwork, made with Higgsfield. Every chart, film, body, brain and 3D model is computed from archived runs.</sub></p>
