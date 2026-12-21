@@ -10,6 +10,68 @@
 
 # GENESIS × GPT ADA
 
+> What would happen if we gave GPT ADA an empty universe and asked it to create life?
+
+GENESIS starts with a smaller question we can measure. Give 64 digital organisms food, movement and heritable DNA. Start every one of them as a grazer. **How many generations until one eats another?**
+
+[![Parent 153 and offspring 176, rendered from their recorded genomes](plates/inheritance.png)](plates/cell-176.stl)
+
+[Rotate the parent](plates/cell-153.stl) &nbsp; / &nbsp; [Rotate the offspring](plates/cell-176.stl) &nbsp; / &nbsp; [Trace every birth](evidence/births.ndjson)
+
+## Field study &nbsp; / &nbsp; The first hunter
+
+In world **735**, founder 56 grazed. So did its child 106 and grandchild 153. At tick 2,379, cell 153 divided. Its offspring inherited the same speed and size, a slightly shorter sensory range and a change in diet that put living cells on the menu.
+
+**102 ticks later, cell 176 made the first kill in its world.**
+
+| Cell | Generation | Birth tick | Speed | Sense | Size | Diet |
+|---:|---:|---:|---:|---:|---:|---:|
+| 56 | 0 | 0 | .8744 | .5929 | .1986 | .7065 |
+| 106 | 1 | 117 | .8744 | .5929 | .1986 | .7065 |
+| 153 | 2 | 1,838 | .7182 | .5929 | .1986 | .6397 |
+| **176** | **3** | **2,379** | **.7182** | **.5488** | **.1986** | **.7958** |
+
+The [3D portraits](atlas/specimen.py) encode speed as length, size as radius, sense as rib twist and diet as curvature. Color identifies feeding mode. The simulation computes movement in two dimensions.
+
+### Does hunting last?
+
+We ran seeds 734–749 twice each for 10,000 ticks. Both runs begin with the same founders and food. Multiplying each founder’s diet by 0.72 puts every cell at or below the hunting threshold. One run copies DNA exactly. The other gives each trait a 16% chance of mutation at birth.
+
+![Successful hunts in 16 mutation-enabled worlds, ranging from zero to 139](plates/hunts.png)
+
+| Across 16 worlds | Exact inheritance | Mutation enabled |
+|---|---:|---:|
+| Grazer parents producing hunter offspring, counted by birth | 0 | 61 |
+| Worlds with a successful hunt | 0 | 11 |
+| Total successful hunts | 0 | 751 |
+| Worlds with hunters alive at tick 10,000 | 0 | 4 |
+
+World 743 recorded **139 kills** and ended with **zero hunters**. A high kill count alone tells us little about persistence. These runs measure the appearance and survival of a programmed feeding strategy. The rules already define how to hunt. Whether groups coordinate or evolve greater complexity remains open.
+
+[Inspect all 32 runs](evidence/origin.json) · [Study code](atlas/origin.mjs) · [Physics and inheritance](public/world.mjs)
+
+### Life inside the engine
+
+- **Movement.** A cell turns toward the nearest eligible target within sensory range. Speed increases travel distance and raises energy cost quadratically. Walls reflect its heading.
+- **Feeding.** Above 0.72 diet, a cell can pursue prey more than 0.16 smaller than itself. Food still competes for its attention and yields only 6 energy instead of 16.
+- **Selection.** Cells that reach 110 energy split it equally with a child if space remains. Each mutation adds up to ±0.18, bounded to the interval [0, 1]. Starvation and the 1,800-tick lifespan remove cells. Family success is measured by living descendants.
+- **Ancestry.** The world 735 journal records all 64 founders and 421 births. Follow each parent ID back to its founder. The journal includes extinct branches.
+
+~~~bash
+# From the repository root, reproduce the paired study and both meshes.
+node atlas/origin.mjs
+python3 atlas/specimen.py  # NumPy and Matplotlib
+
+# Continuous world 735 with a fresh journal and one report per second.
+node atlas/origin.mjs --live world735.ndjson
+~~~
+
+Continuous mode runs while the process is active and the population survives. Each invocation starts from the founders. Use a new journal path for each run. The published results cover the fixed 10,000-tick window.
+
+## Counterfactual atlas &nbsp; / &nbsp; The GPT ADA experiment
+
+The study above uses the local evolution engine. The [GPT ADA protocol](docs/ADA.md) asks the model to forecast outcomes in a separate experiment with the original, unrestricted founder diets.
+
 **Can GPT ADA predict who inherits a world after a single speck of food disappears?**
 
 GENESIS gives the new GPT ADA model 120 ticks to study two nearly identical ecosystems. Its task is to predict whether a different family will lead at tick 5,000. The remaining 4,880 ticks stay hidden until the forecast is in.
