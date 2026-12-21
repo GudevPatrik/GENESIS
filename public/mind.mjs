@@ -1,4 +1,4 @@
-// GENESIS 05 / Minds.
+// Project Genesis 05 / Minds.
 // Cells no longer follow a steering rule. Each carries a small neural network
 // whose 80 weights are its genome. The network sees the nearest food, the
 // nearest leviathan and the nearest neighbour, and decides how to turn and how

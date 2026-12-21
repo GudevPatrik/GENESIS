@@ -1,6 +1,6 @@
 # Minds · method and limits
 
-[GENESIS](../README.md#minds) · [Engine](../public/mind.mjs) · [Study](../minds/study.mjs) · [Runs](../evidence/minds.json) · [Tests](../test/minds.test.mjs)
+[Project Genesis](../README.md#minds) · [Engine](../public/mind.mjs) · [Study](../minds/study.mjs) · [Runs](../evidence/minds.json) · [Tests](../test/minds.test.mjs)
 
 ## Question
 

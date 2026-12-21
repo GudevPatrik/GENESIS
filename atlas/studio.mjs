@@ -39,7 +39,7 @@ function clear() {
 }
 function header(title, code) {
   clear();
-  text("G   /   02     +     GENESIS", 54, 53, 20, ivory);
+  text("G   /   02     +     PROJECT GENESIS", 54, 53, 20, ivory);
   text("ATTRACTOR AI     /     " + code, 1546, 53, 19, gray, "mono", "right");
   line(54, 80, 1546, 80);
   text(title, 52, 157, 58, ivory, "sans");

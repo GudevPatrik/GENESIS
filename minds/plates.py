@@ -1,4 +1,4 @@
-"""Plates for GENESIS 05. Run from the repository root.
+"""Plates for Project Genesis 05. Run from the repository root.
 Writes plates/cover.png (needs media/cover-art.png), plates/minds.png, plates/brain.svg."""
 import json, math
 import numpy as np
@@ -14,9 +14,10 @@ font = lambda n, s: ImageFont.truetype(F + n + '.otf', s)
 # ---- cover: generated artwork, set type ----
 art = Image.open('media/cover-art.png').convert('RGB').resize((2400, 1029), Image.LANCZOS)
 d = ImageDraw.Draw(art)
-d.text((110, 300), 'ATTRACTOR AI', font=font('Inter-Medium', 26), fill=(255, 88, 39))
-d.text((102, 350), 'GENESIS', font=font('InterDisplay-Bold', 190), fill='white')
-d.text((110, 580), 'An empty universe. A model. Life.', font=font('Inter-Regular', 50), fill=(239, 230, 216))
+d.text((110, 214), 'ATTRACTOR AI', font=font('Inter-Medium', 26), fill=(255, 88, 39))
+d.text((104, 262), 'PROJECT', font=font('InterDisplay-Light', 150), fill='white')
+d.text((102, 402), 'GENESIS', font=font('InterDisplay-Bold', 150), fill='white')
+d.text((110, 590), 'An empty universe. A model. Life.', font=font('Inter-Regular', 50), fill=(239, 230, 216))
 art.save('plates/cover.png')
 
 M = json.load(open('evidence/minds.json')); S = M['summary']; runs = M['runs']
@@ -24,7 +25,7 @@ T = lambda fig, x, y, s, size, color=cream, weight='normal', family='Inter', **k
 
 # ---- minds.png ----
 fig = plt.figure(figsize=(16, 9), dpi=110, facecolor=ink)
-T(fig, .045, .92, 'GENESIS', 14, weight='semibold'); T(fig, .955, .92, 'Minds  ·  32 held-out worlds', 14, grey, ha='right')
+T(fig, .045, .92, 'PROJECT GENESIS', 14, weight='semibold'); T(fig, .955, .92, 'Minds  ·  32 held-out worlds', 14, grey, ha='right')
 T(fig, .045, .80, 'Fear evolves only where there is something to fear.', 36, 'white', 'semibold', 'Inter Display')
 ax = fig.add_axes([.065, .15, .40, .52], facecolor=ink)
 for arm, col in [('control', cream), ('leviathans', hot)]:
@@ -73,7 +74,7 @@ xi, xh, xo = 420, 800, 1180
 yi = [170 + i * 62 for i in range(IN)]; yh = [250 + i * 92 for i in range(HID)]; yo = [390, 570]
 o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {Wd} {Hd}" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">',
      f'<rect width="{Wd}" height="{Hd}" rx="28" fill="#08090a"/>',
-     '<text x="70" y="80" fill="#efe6d8" font-size="20" font-weight="600">GENESIS</text>',
+     '<text x="70" y="80" fill="#efe6d8" font-size="20" font-weight="600">PROJECT GENESIS</text>',
      f'<text x="{Wd-70}" y="80" fill="#8a877f" font-size="20" text-anchor="end">One evolved brain  ·  80 weights  ·  world 130</text>']
 edges = [(abs(w[h * IN + i]), xi, yi[i], xh, yh[h], w[h * IN + i]) for h in range(HID) for i in range(IN)] + \
         [(abs(w[IN * HID + h * OUT + k]), xh, yh[h], xo, yo[k], w[IN * HID + h * OUT + k]) for h in range(HID) for k in range(OUT)]
@@ -98,7 +99,7 @@ open('plates/brain.svg', 'w').write('\n'.join(o))
 # ---- voices.png ----
 V = json.load(open('evidence/voices.json')); VS = V['summary']; vr = V['runs']
 fig = plt.figure(figsize=(16, 9), dpi=110, facecolor=ink)
-T(fig, .045, .92, 'GENESIS', 14, weight='semibold'); T(fig, .955, .92, 'Voices  ·  32 held-out worlds', 14, grey, ha='right')
+T(fig, .045, .92, 'PROJECT GENESIS', 14, weight='semibold'); T(fig, .955, .92, 'Voices  ·  32 held-out worlds', 14, grey, ha='right')
 T(fig, .045, .80, 'We gave them a voice. Nobody used it.', 38, 'white', 'semibold', 'Inter Display')
 rng = np.random.default_rng(3)
 rows = [('alarm', 'Louder near a leviathan'), ('foodCall', 'Louder near food'), ('hearThrust', 'Swims harder on hearing a call'), ('hearToward', 'Turns toward the caller')]

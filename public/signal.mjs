@@ -1,4 +1,4 @@
-// GENESIS 06 / Voices.
+// Project Genesis 06 / Voices.
 // The mind of public/mind.mjs with one new sense and one new act. Each cell
 // emits a signal between 0 and 1 every tick, and hears the signal of its
 // nearest neighbour. The signal has no built-in meaning and a small cost.

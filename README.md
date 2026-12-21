@@ -1,6 +1,6 @@
-<p align="center"><img src="plates/hero.webp" alt="GENESIS. An empty universe. GPT-Ada. Life." width="100%"></p>
+<p align="center"><img src="plates/hero.webp" alt="Project Genesis. An empty universe. GPT-Ada. Life." width="100%"></p>
 
-<h1 align="center">GENESIS × GPT-Ada</h1>
+<h1 align="center">Project Genesis × GPT-Ada</h1>
 
 <p align="center"><b>One creator. Entire universes. Life evolves.</b></p>
 
@@ -24,11 +24,11 @@
 
 <br>
 
-**GENESIS is an artificial-life research system built around GPT-Ada as the architect of digital universes.** Its organisms carry DNA, consume energy, hunt, form schools, reproduce, mutate and die. Their evolutionary trajectories emerge from the environment rather than a predetermined script.
+**Project Genesis is an artificial-life research system built around GPT-Ada as the architect of digital universes.** Its organisms carry DNA, consume energy, hunt, form schools, reproduce, mutate and die. Their evolutionary trajectories emerge from the environment rather than a predetermined script.
 
 > Give GPT-Ada an empty universe and the ability to define its laws. Let evolution write the rest.
 
-GPT-Ada occupies the creator layer: the creation protocol asks it to define the **laws of physics**, formulate falsifiable hypotheses and refine the conditions for life in response to measured outcomes. The GENESIS engine executes those laws, records every generation and measures the resulting ecosystems. The architecture separates intelligent world design from deterministic simulation.
+GPT-Ada occupies the creator layer: the creation protocol asks it to define the **laws of physics**, formulate falsifiable hypotheses and refine the conditions for life in response to measured outcomes. The Project Genesis engine executes those laws, records every generation and measures the resulting ecosystems. The architecture separates intelligent world design from deterministic simulation.
 
 The repository includes executable evolution engines, a GPT-Ada creation and forecasting interface, archived simulation studies, 3D genome-derived organisms, interactive visualizations and a persistent universe.
 
@@ -54,7 +54,7 @@ The repository includes executable evolution engines, a GPT-Ada creation and for
 
 <p align="center"><a href="plates/arena.mp4"><img src="plates/arena.gif" alt="The same arena twice: random brains are caught 63 times, evolved brains 27 times" width="100%"></a></p>
 
-GENESIS studies how survival pressure shapes inheritable neural controllers. Unlike the rule-based ecological engine, this universe evolves its own steering responses. Each cell carries a **neural network of 80 weights**, and those weights are its genome. The network sees the nearest food, the nearest leviathan and the nearest neighbour. It decides how to turn and how hard to swim. Children inherit the weights with small random changes.
+Project Genesis studies how survival pressure shapes inheritable neural controllers. Unlike the rule-based ecological engine, this universe evolves its own steering responses. Each cell carries a **neural network of 80 weights**, and those weights are its genome. The network sees the nearest food, the nearest leviathan and the nearest neighbour. It decides how to turn and how hard to swim. Children inherit the weights with small random changes.
 
 The code has no line that says *go to food*. It has no line that says *flee*.
 
@@ -161,7 +161,7 @@ Life index = 100 × survival × (0.25 + 0.25 food web + 0.20 lineages + 0.15 var
 | shelterRadius | 50 | 10 – 120 | distance within which neighbours confuse a predator |
 | crowd | 1 | 0 – 4 | how quickly extra neighbours add protection |
 
-[Source of truth](ada/universe.mjs). With every law at its hand-written value, the engine reproduces the earlier GENESIS world draw for draw, as demonstrated by the [engine verification suite](test/creation.test.mjs).
+[Source of truth](ada/universe.mjs). With every law at its hand-written value, the engine reproduces the earlier Project Genesis world draw for draw, as demonstrated by the [engine verification suite](test/creation.test.mjs).
 
 </details>
 
@@ -3237,5 +3237,5 @@ console.log(examine(laws, [11, 12, 13, 14]))   // mean vital signs and life inde
 
 ---
 
-<p align="center"><b>GENESIS × GPT-Ada</b> &nbsp;·&nbsp; <a href="docs/THESIS.md">Research direction</a> &nbsp;·&nbsp; <a href="https://x.com/theattractorai">@theattractorai</a></p>
+<p align="center"><b>Project Genesis × GPT-Ada</b> &nbsp;·&nbsp; <a href="docs/THESIS.md">Research direction</a> &nbsp;·&nbsp; <a href="https://x.com/theattractorai">@theattractorai</a></p>
 
