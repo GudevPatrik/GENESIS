@@ -1,148 +1,154 @@
-![GENESIS — 64 founders, one shared pool](media/cover.svg)
+![Attractor AI · GENESIS · The counterfactual atlas](plates/genesis.png)
 
 <p align="center">
-  <a href="https://genesis-attractor.vercel.app/"><strong>Open the live pool</strong></a> &nbsp; · &nbsp;
-  <a href="https://genesis-attractor.vercel.app/?seed=731&amp;pause">Start at tick zero</a> &nbsp; · &nbsp;
-  <a href="media/genesis.mp4">Watch the 16-second film</a> &nbsp; · &nbsp;
-  <a href="https://x.com/theattractorai">Attractor AI ↗</a>
+  <a href="plates/atlas.mp4"><b>Watch the 18-second film</b></a> &nbsp; / &nbsp;
+  <a href="plates/survivors.stl"><b>Rotate the 3D model</b></a> &nbsp; / &nbsp;
+  <a href="docs/ADA.md"><b>GPT-Ada challenge</b></a> &nbsp; / &nbsp;
+  <a href="docs/METHODS.md">Methods</a> &nbsp; / &nbsp;
+  <a href="docs/THESIS.md">Research thesis</a>
 </p>
 
-# Which families survive?
+# Remove one speck of food. Who inherits the world?
 
-At tick 200, the pool holds **111 cells from 59 families**. By tick 10,000, it holds **46 cells from just two families**. Follow either survivor back far enough and you reach one of 64 founders.
+Two pools begin with the same 64 founders. One holds 320 food particles. In the other, we remove a single particle before the first cell moves.
 
-Those numbers come from [seed 731](lab/baseline.json). Change a single setting and run it again.
+For 74 ticks, every cell follows the same path. On tick 75, cell 10 turns differently.
 
-<p align="center"><img src="media/life.gif" width="720" alt="A four-second crop of the first feeding rush. Cells turn toward nearby food, then split."></p>
+**Five thousand ticks later, the two pools have no surviving family in common.**
 
-## Your first experiment
+[![Two projections of the same starting population. Each thread traces a cell through space and time.](plates/orbit.gif)](plates/atlas.mp4)
 
-1. Open [the paused pool](https://genesis-attractor.vercel.app/?seed=731&amp;pause). Press **Play**. The first generation starts with 320 food particles.
-2. Select a coral cell. Rings mark its living family. Watch its energy as it approaches a smaller neighbor.
-3. Set **Food supply** to 22%, then press **Replay**. This resets the seed and keeps your settings. Use **16×** to move through lean periods.
-4. Choose **Export** to keep a snapshot, including the generator state. **Live pool** returns to the current shared cycle.
+*Seed 734, particle 06. Time runs left to right. Each thread traces a sampled cell. The camera rotates around the time axis.* &nbsp; [Full film ↗](https://raw.githubusercontent.com/GudevPatrik/GENESIS/main/plates/atlas.mp4)
 
-| Ecosystem · tick 79 | Specimen · tick 122 |
-|:---:|:---:|
-| [![Population history and family counts](media/pool.png)](media/pool.png) | [![A magnified founder and its inherited traits](media/cell.png)](media/cell.png) |
-| Track turnover as food disappears. | Inspect the parent, energy and four traits of one cell. |
+## 01 &nbsp; / &nbsp; How often does the winner change?
 
-The film follows one uninterrupted sequence of simulation steps. It switches to specimen view, visits two cells and accelerates to 4×. [Download the MP4](https://raw.githubusercontent.com/GudevPatrik/GENESIS/main/media/genesis.mp4).
+GENESIS is a computational experiment in artificial life. It runs a world, changes one starting condition, and measures the difference between the two histories. Anyone with Node.js can reproduce the archive.
 
-## Field notes · 10,000 ticks
+We repeated the deletion across **32 starting worlds** and **32 particle positions per world**. A family wins when it has more living descendants than any other family at tick 5,000.
 
-All three runs start from the same founders. Each row links to six recorded observations.
+[![Every row represents one seed and every column one deletion. Orange marks a change of leader.](plates/matrix.png)](evidence/pairs.json)
 
-| Run | Food | Mutation per trait | Living | Families | Births | Deaths | Deepest living generation |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| [Baseline](lab/baseline.json) | 55% | 16% | 46 | 2 | 390 | 408 | 14 |
-| [Scarcity](lab/scarcity.json) | 22% | 16% | 19 | 1 | 182 | 227 | 16 |
-| [Inheritance only](lab/control.json) | 55% | 0% | 48 | 4 | 359 | 375 | 17 |
+| Observation | Result | Interpretation |
+|:---|---:|:---|
+| Different leading family | **553 / 1,004** | 55.1% of comparisons with a unique winner in both pools |
+| Same leading family | 451 / 1,004 | The winner can survive large changes elsewhere in the pool. |
+| Tied endpoint | 20 / 1,024 | Excluded from the leadership calculation |
+| No shared surviving family | **12 / 1,024** | The opening sequence shows an unusually strong effect. |
+| Identical final family counts | 11 / 1,024 | The endpoint can agree even if the paths differ. |
 
-The most interesting difference is easy to miss. With mutation switched off, **four** founding families survive, twice the baseline count. That observation raises a question for the next run. Does it persist across seeds?
+Each row shares one control. Resampling whole rows gives a **44.0%–66.5%** bootstrap interval for the leadership change rate. This measures a particular simulator under one set of rules. The interval spans 50%.
 
-One seed gives us a case study. The same random stream drives mutation, movement and food placement, so changing a setting can also change the sequence of events. A stronger experiment would isolate those streams and repeat paired trials.
+[Read the summary](evidence/summary.json) &nbsp; · &nbsp; [Inspect all 64-family count vectors](evidence/pairs.json) &nbsp; · &nbsp; [Check the bootstrap](atlas/statistics.mjs)
 
-## Inside a tick
+## 02 &nbsp; / &nbsp; Inside the fork
 
-~~~mermaid
-flowchart TD
-  A[Seed and settings] --> B[Place food]
-  B --> C[Sense nearby targets]
-  C --> D{Nearest target}
-  D -->|Food| E[Graze]
-  D -->|Smaller prey| F[Hunt]
-  D -->|None| G[Wander]
-  E --> H[Move and pay energy costs]
-  F --> H
-  G --> H
-  H --> I[Remove dead cells]
-  I --> J{Energy at least 110 and room left?}
-  J -->|Yes| K[Split energy and copy traits]
-  K --> L[Mutate offspring]
-  J -->|No| M[Advance clock]
-  L --> M
-  M --> B
-~~~
+![Exploded view of founder positions, intact particle layer and edited particle layer](plates/anatomy.svg)
 
-[The engine](public/world.mjs) updates cells in array order. A cell can eat when its target falls inside its contact radius. Newborns wait until the next tick to move. A family survives as long as any descendant of its founder remains alive.
+A careless simulation can manufacture a butterfly effect. If every cell draws from one random stream, the disappearance of a cell can change the next random number for every other cell.
 
-| Trait | What it changes | Trade-off |
-|---|---|---|
-| Speed | Travel between 0.67 and 2.32 units per tick | Movement cost grows quadratically with speed. |
-| Sense | Search within 28 to 108 units | Wider searches drain more energy. |
-| Size | Contact radius and prey eligibility | Larger bodies cost more to maintain. |
-| Diet | Values above 0.72 enable hunting | A hunter gains 6 energy from food. A grazer gains 16. |
+GENESIS ties steering noise to the **cell's lineage and the current tick**. A separate address determines new food. A child inherits a key derived from its parent's identity and its birth order within that family. Unrelated births leave those addresses intact.
 
-A hunter needs a size advantage greater than 0.16. It takes up to 48 energy from a kill. At division a child receives half the parent's energy and a copy of each trait. A mutation adds an offset of up to ±0.18, clipped to the unit interval.
+The cells still compete. They spend energy on movement and sensing, eat food or smaller prey, divide, mutate and die. The engine defines these rules. Which family ultimately occupies the pool depends on the run.
 
-**Model boundaries.** The pool holds up to 240 cells. Cells die at 1,800 ticks or when energy runs out. Founders, food, predation and division are programmed rules. The experiment measures which lineages persist under those rules. It makes no claim about the origin of biological life.
+[Inspect the paired engine](atlas/engine.mjs) &nbsp; · &nbsp; [Read the ecological rules](public/world.mjs) &nbsp; · &nbsp; [Trace the first difference](test/atlas.test.mjs)
 
-## GPT-Ada · research workflow
+## 03 &nbsp; / &nbsp; Specimen 734–06
 
-The [research brief](lab/brief.md) gives GPT-Ada a specific job. Compare family retention, identify a confound and design a follow-up that could disprove the proposed explanation.
+[![A paired replay at tick 5,000 showing 38 cells in the control and 58 in the edited pool](plates/terminal.png)](plates/atlas.mp4)
 
-~~~mermaid
-flowchart LR
-  A[Three run logs] --> C[Research adapter]
-  B[Field brief] --> C
-  C --> D[GPT-Ada]
-  D --> E[Reviewable report]
-  E --> F[New experiment]
-  F --> A
-~~~
+| Tick | Control | Particle 06 removed |
+|---:|:---|:---|
+| 0 | 64 founders | Same 64 founders |
+| 75 | Cell 10 follows its original path | First observed position difference |
+| 1,000 | 45 cells · 10 families · F62 leads | 40 cells · 6 families · F59 leads |
+| 3,000 | 55 cells · 3 families · F38 leads | 80 cells · 1 family · F46 leads |
+| 5,000 | **38 cells · all F38** | **58 cells · all F46** |
 
-| Stage | What helps Ada | What to check |
-|---|---|---|
-| Read the pool | Six checkpoints per run and explicit trait rules | Every reported count matches a log. |
-| Challenge an explanation | A zero-mutation control and a lower food supply | The report separates observation from hypothesis. |
-| Design the next run | A replayable seed and a headless runner | The proposal names a metric and a result that would refute it. |
+The film follows the first pair in seed and particle order with disjoint survivors and a unique winner change. The image above shows the final 330 ticks of movement. The [3D object](plates/survivors.stl) preserves the sampled paths of all 96 endpoint survivors. Drag to rotate it in GitHub's STL viewer.
 
-The browser and the command-line runner use the same local engine. The published counts and footage come from that engine. The optional [GPT-Ada adapter](lab/ada.mjs) has been checked in dry-run mode. No GPT-Ada response or model-authored result is attributed to this release.
-
-~~~bash
-# Inspect exactly what the adapter would send. No network request.
-node lab/ada.mjs --dry-run
-
-# With ADA_URL, ADA_MODEL and ADA_API_KEY configured in your shell
-node lab/ada.mjs > report.local.json
-~~~
-
-Use the full HTTPS Responses-compatible URL and model identifier supplied by your access provider. Keep credentials outside the repository. The adapter sends the brief and aggregate logs, then records the returned model ID, response ID and report. Review the report before changing any rules. [OpenAI Voyager](https://openai.com/index/voyager/)
-
-## Run it locally
-
-Use Node.js 22+ for experiments and Python 3 for the static server. No package installation or API key is required to run the pool.
+### Replay it in your terminal
 
 ~~~bash
 git clone https://github.com/GudevPatrik/GENESIS.git
 cd GENESIS
-node --test
-node lab/run.mjs 731 55 16
-node lab/run.mjs 731 22 16
-node lab/run.mjs 731 55 0
-python3 -m http.server 8080 --directory public
+node atlas/inspect.mjs 734 6
 ~~~
 
-Open [localhost:8080](http://localhost:8080/?seed=731). To advance a browser export by another 1,000 ticks, run `node lab/run.mjs --resume path/to/export.json`.
+Use **← →** for ten ticks, **↑ ↓** for 500, **Home / End** for the endpoints and **Q** to leave. The inspector ranks the ten largest families across both pools. Redirecting output prints the final state.
 
-### Embed a world in JavaScript
+## 04 &nbsp; / &nbsp; The GPT-Ada challenge
+
+**Can GPT-Ada see the change coming after just 120 ticks?**
+
+We built a forecasting task around the experiment. The model receives 256 labeled examples and the opening 2.4% of 128 additional histories. It must estimate the probability of a different winner for each new pair. The engine then replays those worlds to score the predictions.
+
+| Stage | What the program does | Source |
+|---|---|---|
+| Observe | Match cells by ancestry and measure early divergence | [Feature extractor](atlas/forecast.mjs) |
+| Predict | Give GPT-Ada a fixed evidence packet and request a testable explanation plus 128 probabilities | [Model protocol](docs/ADA.md) |
+| Compare | Fit a five-feature logistic model using only calibration cases | [Learner](atlas/learner.mjs) |
+| Audit | Validate every prediction and score it against the replayed endpoint | [Scoring code](atlas/forecast.mjs) |
+
+The simplest forecast was the hardest to beat. On 125 resolved cases, always assigning 50% scored **0.25000**. Logistic regression scored **0.25662**. Predicting the calibration frequency scored **0.25679**. Lower Brier scores are better.
+
+The [published scores](evidence/baselines.json) come from local runs. The GPT-Ada track is ready for an authorized submission. No measured GPT-Ada score is available in this edition.
+
+~~~bash
+# Generate the full input packet without sending data anywhere.
+node atlas/forecast.mjs brief > packet.local.json
+
+# Run the three local comparators.
+node atlas/forecast.mjs baseline
+~~~
+
+[Run GPT-Ada with your access](docs/ADA.md) &nbsp; · &nbsp; [Submit a forecast offline](docs/ADA.md#offline-interface)
+
+## 05 &nbsp; / &nbsp; Rebuild the atlas
+
+The simulation, terminal inspector, tests and forecast scorer use Node.js built-ins. The rendering tools have their own dependencies. The reference environment uses Node.js 24.24.0.
+
+~~~bash
+node --test
+node atlas/sweep.mjs 32 /tmp/genesis-check
+diff evidence/pairs.json /tmp/genesis-check/pairs.json
+~~~
+
+<details>
+<summary><b>Use the engine from JavaScript</b></summary>
 
 ~~~js
-import { World } from './public/world.mjs'
+import { simulate, compare, endpoint } from './atlas/engine.mjs'
 
-const pool = new World(731, 55, 16)
-for (let t = 0; t < 200; t++) pool.step()
-console.log(pool.stats())
-// 111 living, 56 births, 9 deaths, 59 surviving families
+const intact = simulate(734)
+const edited = simulate(734, 6)
+
+console.log(endpoint(intact))         // { n: 38, leaders: [38], families: 1 }
+console.log(endpoint(edited))         // { n: 58, leaders: [46], families: 1 }
+console.log(compare(intact, edited))   // { flip: true, tv: 1 }
 ~~~
 
-### How the shared clock works
+</details>
 
-[The viewer](public/app.mjs) derives a seed from the UTC quarter-hour and advances to the current tick at 15 ticks per second. Every 15 minutes a new pool begins. Visitors reconstruct the same timeline on their devices. Clock drift and differences in floating-point math can affect agreement. There is no permanent server-side population.
+<details>
+<summary><b>Explore the geometry and rebuild the film</b></summary>
 
-Pausing, changing speed or moving a slider forks a local run. A seed link restores the starting conditions. Export captures the precise state. [The renderer](public/art.mjs) draws the water and organisms independently of the simulation's random stream.
+![Full-resolution projection of cell positions over time](plates/space-time.png)
+
+Every recorded point carries three coordinates — time, horizontal position and vertical position. The [recorder](atlas/record.mjs) samples both runs every ten ticks. The [renderer](atlas/studio.mjs) projects the resulting paths onto a moving camera. The [mesh exporter](atlas/mesh.mjs) builds 27,720 triangles from the surviving tracks.
+
+~~~bash
+npm ci --prefix atlas
+node atlas/architecture.mjs
+node atlas/mesh.mjs
+bash atlas/film.sh
+~~~
+
+See [rendering requirements](docs/METHODS.md#rebuild-the-plates) for fonts, sampling details and FFmpeg options.
+
+</details>
 
 ---
 
-<p align="center"><b>Attractor AI</b> &nbsp; / &nbsp; <a href="https://genesis-attractor.vercel.app/">Return to the pool</a></p>
+**Attractor AI** &nbsp; / &nbsp; [Research direction](docs/THESIS.md) &nbsp; · &nbsp; [Technical notes](docs/METHODS.md) &nbsp; · &nbsp; [@theattractorai](https://x.com/theattractorai)
+
+<sub>Cover artwork is a generated interpretation of divergence. The matrix, replay, trajectories and model derive from the archived experiment.</sub>
